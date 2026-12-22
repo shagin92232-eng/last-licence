@@ -1,5 +1,5 @@
-import { formatLocalDateTime } from "./date-time.js";
-import { getPageScale } from "./pdf-layout.js";
+import { formatLocalDateTime } from "./date-time.js?v=1942f2";
+import { getPageScale } from "./pdf-layout.js?v=1942f2";
 
 const PDF_URL = "./public/document.pdf";
 const PDFJS_VERSION = "4.10.38";
@@ -100,7 +100,7 @@ async function renderDocument() {
     }
 
     pageElement.className = "pdf-page";
-    pageElement.setAttribute("aria-label", `Page ${pageNumber}`);
+    pageElement.setAttribute("aria-label", "PDF page");
     pageElement.style.width = `${viewport.width}px`;
     pageElement.style.height = `${viewport.height}px`;
     canvas.width = Math.ceil(viewport.width * pixelRatio);
