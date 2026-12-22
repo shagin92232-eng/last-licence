@@ -33,12 +33,9 @@ browser.
    paths are relative, so a repository URL such as
    `https://<owner>.github.io/<repository>/` is supported.
 
-## Issue date and time
+The supplied PDF contains printed date/time labels. Website code cannot remove
+text embedded in the PDF; edit or replace `public/document.pdf` to remove those
+labels from the displayed document.
 
-The first page has an issue date/time overlay generated when the PDF is ready.
-It uses the visitor's local browser date and time, formatted with English
-numerals. Refreshing or reopening the page generates a new value. This is not
-server-authoritative time; authoritative timestamps require a backend.
-
-PDF.js and the Bengali font are loaded from public CDNs, so visitors need an
-internet connection for those resources.
+PDF.js is loaded from a public CDN, so visitors need an internet connection for
+that resource.

@@ -2,7 +2,7 @@ import test from "node:test";
 import assert from "node:assert/strict";
 import { getOutputScale, getPageScale } from "./pdf-layout.js";
 
-test("scales the page and overlay proportionally at responsive widths", () => {
+test("scales the PDF page to available width", () => {
   const pageWidth = 1000;
   const cases = [
     [100, 1],
