@@ -58,6 +58,8 @@ body {
 }
 
 .issue-overlay {
+  --issue-colon-x: 120.6px;
+
   position: absolute;
   top: 0;
   left: 0;
@@ -81,17 +83,32 @@ body {
 }
 
 .issue-line--date {
+  --issue-line-left: 28.6px;
+
   top: 218.98px;
-  left: 28.6px;
+  left: var(--issue-line-left);
   width: 200.37px;
-  grid-template-columns: 92px 10px minmax(0, 1fr);
+  grid-template-columns:
+    calc(var(--issue-colon-x) - var(--issue-line-left))
+    10px
+    minmax(0, 1fr);
 }
 
 .issue-line--time {
+  --issue-line-left: 30.3px;
+
   top: 244.07px;
-  left: 30.3px;
+  left: var(--issue-line-left);
   width: 172.34px;
-  grid-template-columns: 90.3px 10px minmax(0, 1fr);
+  grid-template-columns:
+    calc(var(--issue-colon-x) - var(--issue-line-left))
+    10px
+    minmax(0, 1fr);
+}
+
+.issue-label,
+.issue-colon {
+  white-space: pre;
 }
 
 .issue-value {

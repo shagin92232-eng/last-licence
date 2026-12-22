@@ -1,4 +1,5 @@
 import { formatLocalDateTime } from "./date-time.js";
+import { getPageScale } from "./pdf-layout.js";
 
 const PDF_URL = "./public/document.pdf";
 const PDFJS_VERSION = "4.10.38";
@@ -14,8 +15,11 @@ let resizeTimer;
 let activeRenderTask;
 
 function updateIssueDateTime() {
-  const dateNode = pagesContainer.querySelector("[data-issue-date]");
-  const timeNode = pagesContainer.querySelector("[data-issue-time]");
+  const overlay = pagesContainer.querySelector(
+    ".pdf-page:first-child .issue-overlay",
+  );
+  const dateNode = overlay?.querySelector("[data-issue-date]");
+  const timeNode = overlay?.querySelector("[data-issue-time]");
 
   if (!dateNode || !timeNode) return;
 
@@ -36,38 +40,34 @@ function createIssueOverlay(scale, baseWidth, baseHeight) {
   overlay.style.width = `${baseWidth}px`;
   overlay.style.height = `${baseHeight}px`;
   overlay.style.transform = `scale(${scale})`;
-
-  const dateLine = document.createElement("div");
-  dateLine.className = "issue-line issue-line--date";
-  dateLine.append(
-    document.createTextNode("ইস্যুর তারিখ"),
-    createColon(),
-    createValue("date"),
+  overlay.append(
+    createIssueLine("ইস্যুর তারিখ ", "date"),
+    createIssueLine("ইস্যুর সময় ", "time"),
   );
-
-  const timeLine = document.createElement("div");
-  timeLine.className = "issue-line issue-line--time";
-  timeLine.append(
-    document.createTextNode("ইস্যুর সময়"),
-    createColon(),
-    createValue("time"),
-  );
-
-  overlay.append(dateLine, timeLine);
   return overlay;
 }
 
-function createColon() {
-  const colon = document.createElement("span");
-  colon.textContent = ":";
-  return colon;
-}
+function createIssueLine(labelText, valueKind) {
+  const line = document.createElement("div");
+  line.className = `issue-line issue-line--${valueKind}`;
 
-function createValue(kind) {
+  const label = document.createElement("span");
+  label.className = "issue-label";
+  label.lang = "bn";
+  label.textContent = labelText;
+
+  const colon = document.createElement("span");
+  colon.className = "issue-colon";
+  colon.textContent = ":";
+
   const value = document.createElement("span");
   value.className = "issue-value";
-  value.dataset[`issue${kind[0].toUpperCase()}${kind.slice(1)}`] = "";
-  return value;
+  value.lang = "en";
+  value.dir = "ltr";
+  value.dataset[`issue${valueKind[0].toUpperCase()}${valueKind.slice(1)}`] = "";
+
+  line.append(label, colon, value);
+  return line;
 }
 
 async function renderDocument() {
@@ -88,7 +88,7 @@ async function renderDocument() {
     if (generation !== renderGeneration) return;
 
     const baseViewport = page.getViewport({ scale: 1 });
-    const scale = Math.min(1, availableWidth / baseViewport.width);
+    const scale = getPageScale(baseViewport.width, availableWidth);
     const viewport = page.getViewport({ scale });
     const pixelRatio = window.devicePixelRatio || 1;
     const pageElement = document.createElement("section");
