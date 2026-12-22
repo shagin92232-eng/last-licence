@@ -1,5 +1,5 @@
-import { formatLocalDateTime } from "./date-time.js?v=1942f2";
-import { getPageScale } from "./pdf-layout.js?v=1942f2";
+import { formatLocalDateTime } from "./date-time.js?v=1942f3";
+import { getPageScale } from "./pdf-layout.js?v=1942f3";
 
 const PDF_URL = "./public/document.pdf";
 const PDFJS_VERSION = "4.10.38";

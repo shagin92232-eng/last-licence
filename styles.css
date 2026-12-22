@@ -58,7 +58,7 @@ body {
 }
 
 .issue-overlay {
-  --issue-colon-x: 120.6px;
+  --issue-colon-x: 150px;
 
   position: absolute;
   top: 0;
