@@ -58,8 +58,6 @@ body {
 }
 
 .issue-overlay {
-  --issue-colon-x: 150px;
-
   position: absolute;
   top: 0;
   left: 0;
@@ -87,44 +85,48 @@ body {
   position: absolute;
   display: grid;
   height: 22.57px;
-  align-items: start;
+  width: max-content;
+  grid-template-columns: 115px 12px auto;
+  align-items: baseline;
   white-space: nowrap;
   box-sizing: border-box;
+  font-size: 17pt;
+  line-height: 22.57px;
 }
 
 .issue-line--date {
-  --issue-line-left: 28.6px;
-
   top: 82px;
-  left: var(--issue-line-left);
-  width: 200.37px;
-  grid-template-columns:
-    calc(var(--issue-colon-x) - var(--issue-line-left))
-    10px
-    minmax(0, 1fr);
+  left: 28.6px;
 }
 
 .issue-line--time {
-  --issue-line-left: 30.3px;
-
   top: 107px;
-  left: var(--issue-line-left);
-  width: 172.34px;
-  grid-template-columns:
-    calc(var(--issue-colon-x) - var(--issue-line-left))
-    10px
-    minmax(0, 1fr);
+  left: 28.6px;
 }
 
-.issue-label,
+.issue-label {
+  grid-column: 1;
+  font-family: "Noto Sans Bengali", "Noto Serif Bengali", sans-serif;
+  font-size: 17pt;
+  line-height: 22.57px;
+  font-weight: 400;
+}
+
 .issue-colon {
-  white-space: pre;
-}
-
-.issue-value {
+  grid-column: 2;
   font-family: Arial, sans-serif;
   font-size: 17pt;
   line-height: 22.57px;
+  font-weight: 400;
+}
+
+.issue-value {
+  grid-column: 3;
+  font-family: Arial, Helvetica, sans-serif;
+  font-size: 17pt;
+  line-height: 22.57px;
+  font-weight: 400;
+  padding-left: 4px;
   white-space: nowrap;
 }
 

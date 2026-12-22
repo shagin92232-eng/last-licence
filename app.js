@@ -1,5 +1,5 @@
-import { formatLocalDateTime } from "./date-time.js?v=1942f3";
-import { getPageScale } from "./pdf-layout.js?v=1942f3";
+import { formatLocalDateTime } from "./date-time.js?v=1942f4";
+import { getOutputScale, getPageScale } from "./pdf-layout.js?v=1942f4";
 
 const PDF_URL = "./public/document.pdf";
 const PDFJS_VERSION = "4.10.38";
@@ -16,7 +16,7 @@ let activeRenderTask;
 
 function updateIssueDateTime() {
   const overlay = pagesContainer.querySelector(
-    ".pdf-page:first-child .issue-overlay",
+    ".pdf-page.first-page .issue-overlay",
   );
   const dateNode = overlay?.querySelector("[data-issue-date]");
   const timeNode = overlay?.querySelector("[data-issue-time]");
@@ -41,8 +41,8 @@ function createIssueOverlay(scale, baseWidth, baseHeight) {
   overlay.style.height = `${baseHeight}px`;
   overlay.style.transform = `scale(${scale})`;
   overlay.append(
-    createIssueLine("ইস্যুর তারিখ ", "date"),
-    createIssueLine("ইস্যুর সময় ", "time"),
+    createIssueLine("ইস্যুর তারিখ", "date"),
+    createIssueLine("ইস্যুর সময়", "time"),
   );
   return overlay;
 }
@@ -90,7 +90,7 @@ async function renderDocument() {
     const baseViewport = page.getViewport({ scale: 1 });
     const scale = getPageScale(baseViewport.width, availableWidth);
     const viewport = page.getViewport({ scale });
-    const pixelRatio = window.devicePixelRatio || 1;
+    const outputScale = getOutputScale(window.devicePixelRatio);
     const pageElement = document.createElement("section");
     const canvas = document.createElement("canvas");
     const context = canvas.getContext("2d");
@@ -99,12 +99,14 @@ async function renderDocument() {
       throw new Error("The browser could not create a canvas for the PDF.");
     }
 
-    pageElement.className = "pdf-page";
+    pageElement.className =
+      pageNumber === 1 ? "pdf-page first-page" : "pdf-page";
     pageElement.setAttribute("aria-label", "PDF page");
     pageElement.style.width = `${viewport.width}px`;
     pageElement.style.height = `${viewport.height}px`;
-    canvas.width = Math.ceil(viewport.width * pixelRatio);
-    canvas.height = Math.ceil(viewport.height * pixelRatio);
+    canvas.className = "pdf-canvas";
+    canvas.width = Math.ceil(viewport.width * outputScale);
+    canvas.height = Math.ceil(viewport.height * outputScale);
     canvas.style.width = `${viewport.width}px`;
     canvas.style.height = `${viewport.height}px`;
     pageElement.append(canvas);
@@ -119,7 +121,10 @@ async function renderDocument() {
     const renderTask = page.render({
       canvasContext: context,
       viewport,
-      transform: pixelRatio === 1 ? undefined : [pixelRatio, 0, 0, pixelRatio, 0, 0],
+      transform:
+        outputScale === 1
+          ? null
+          : [outputScale, 0, 0, outputScale, 0, 0],
     });
     activeRenderTask = renderTask;
 
