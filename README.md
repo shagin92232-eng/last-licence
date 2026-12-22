@@ -8,8 +8,7 @@ It does not use the browser's built-in PDF viewer or display PDF controls.
 Place your PDF at `public/document.pdf`. The viewer loads this relative path, so
 it also works when deployed beneath a GitHub Pages repository path. Keep the
 filename exactly `document.pdf`; replace that file to publish a different
-document. The requested PDF is not currently available at that path. Upload it
-to `public/document.pdf` before expecting the document to display.
+document. The supplied PDF is included at `public/document.pdf`.
 
 ## Run locally
 
