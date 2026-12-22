@@ -1,0 +1,108 @@
+:root {
+  color-scheme: light;
+  font-family: Arial, sans-serif;
+  background: #fff;
+  color: #222;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  min-width: 0;
+  min-height: 100%;
+  margin: 0;
+  background: #fff;
+}
+
+.document-viewer {
+  width: 100%;
+  min-height: 100vh;
+  overflow-x: hidden;
+  text-align: left;
+}
+
+.viewer-status {
+  margin: 16px;
+  font-size: 14px;
+  line-height: 1.5;
+}
+
+.viewer-status:empty {
+  display: none;
+}
+
+.pdf-pages {
+  width: 100%;
+  margin-left: 0;
+  margin-right: auto;
+  text-align: left;
+}
+
+.pdf-page {
+  position: relative;
+  width: max-content;
+  max-width: 100%;
+  margin-left: 0;
+  margin-right: auto;
+  text-align: left;
+  background: #fff;
+}
+
+.pdf-page canvas {
+  display: block;
+  max-width: 100%;
+  height: auto;
+}
+
+.issue-overlay {
+  position: absolute;
+  top: 0;
+  left: 0;
+  transform-origin: top left;
+  pointer-events: none;
+  color: #222;
+  font-family: "Noto Sans Bengali", sans-serif;
+  font-size: 17pt;
+  font-weight: 400;
+  line-height: 22.57px;
+  text-align: left;
+}
+
+.issue-line {
+  position: absolute;
+  display: grid;
+  height: 22.57px;
+  align-items: start;
+  white-space: nowrap;
+  box-sizing: border-box;
+}
+
+.issue-line--date {
+  top: 218.98px;
+  left: 28.6px;
+  width: 200.37px;
+  grid-template-columns: 92px 10px minmax(0, 1fr);
+}
+
+.issue-line--time {
+  top: 244.07px;
+  left: 30.3px;
+  width: 172.34px;
+  grid-template-columns: 90.3px 10px minmax(0, 1fr);
+}
+
+.issue-value {
+  font-family: Arial, sans-serif;
+  font-size: 17pt;
+  line-height: 22.57px;
+  white-space: nowrap;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .viewer-status {
+    transition: opacity 120ms ease-out;
+  }
+}
