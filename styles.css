@@ -73,6 +73,16 @@ body {
   text-align: left;
 }
 
+.issue-overlay::before {
+  position: absolute;
+  top: 80px;
+  left: 28px;
+  width: 206px;
+  height: 53px;
+  background: #fff;
+  content: "";
+}
+
 .issue-line {
   position: absolute;
   display: grid;
@@ -85,7 +95,7 @@ body {
 .issue-line--date {
   --issue-line-left: 28.6px;
 
-  top: 218.98px;
+  top: 82px;
   left: var(--issue-line-left);
   width: 200.37px;
   grid-template-columns:
@@ -97,7 +107,7 @@ body {
 .issue-line--time {
   --issue-line-left: 30.3px;
 
-  top: 244.07px;
+  top: 107px;
   left: var(--issue-line-left);
   width: 172.34px;
   grid-template-columns:
